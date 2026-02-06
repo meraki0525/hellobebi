@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bati na tayo bebi ko?</title>
+<style>
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #ffe6ec;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 28px;
+  color: #c92a50;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 10px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.yes-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.no-btn {
+  background: #e63946;
+  color: white;
+}
+
+.please-btn {
+  position: absolute;
+  display: none;
+  background: #e63946;
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cat {
+  width: 180px;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>can we bati na po bebi ko?</h1>
+
+<div class="buttons">
+  <button class="yes-btn" id="yesBtn">YES</button>
+  <button class="no-btn" id="noBtn">NO</button>
+</div>
+
+<button class="please-btn" id="pleaseBtn">PLEASE BABY KOO</button>
+
+<!-- CRYING / BEGGING / SAD CAT GIF -->
+<img id="catGif" class="cat" src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif" alt="crying cat">
+
+<!-- AUDIO -->
+<audio id="sadSound" preload="auto" playsinline>
+  <source src="https://actions.google.com/sounds/v1/human_voices/baby_crying.ogg" type="audio/ogg">
+</audio>
+
+<audio id="happySound" preload="auto" playsinline>
+  <source src="https://actions.google.com/sounds/v1/cartoon/applause.ogg" type="audio/ogg">
+</audio>
+
+<script>
+let clickCount = 0;
+let isPlease = false;
+let yesScale = 1;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const pleaseBtn = document.getElementById("pleaseBtn");
+const catGif = document.getElementById("catGif");
+const sadSound = document.getElementById("sadSound");
+const happySound = document.getElementById("happySound");
+
+// CLICK NO
+noBtn.onclick = () => {
+  sadSound.currentTime = 0;
+  sadSound.play().catch(()=>{});
+
+  if (!isPlease) {
+    isPlease = true;
+    noBtn.style.display = "none";  // hide NO
+    pleaseBtn.style.display = "block";  // show PLEASE
+    // Keep GIF crying/ begging
+    catGif.src = "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif";
+  }
+};
+
+// CLICK PLEASE BABY KOO
+pleaseBtn.onclick = () => {
+  sadSound.currentTime = 0;
+  sadSound.play().catch(()=>{});
+
+  clickCount++;
+  const newScale = 1 - (clickCount / 50);
+  yesScale = 1 + (clickCount / 10);
+
+  pleaseBtn.style.transform = `scale(${newScale})`;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  if (clickCount >= 50) {
+    pleaseBtn.style.display = "none";
+  }
+
+  // Keep GIF always crying/ begging
+  catGif.src = "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif";
+
+  // Move PLEASE button randomly
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 150);
+  pleaseBtn.style.left = x + "px";
+  pleaseBtn.style.top = y + "px";
+};
+
+// CLICK YES
+yesBtn.onclick = () => {
+  happySound.currentTime = 0;
+  happySound.play().catch(()=>{});
+  alert("YEEEY! ILOVEYOUSOMUCH BEBI KOOO!! TAWAG NA MEEE?💗💗🥺🥺");
+};
+</script>
+
+</body>
+</html>
